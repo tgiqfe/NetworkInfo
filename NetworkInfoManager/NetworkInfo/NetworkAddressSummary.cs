@@ -1,5 +1,7 @@
-﻿using NetworkInfo.Functions;
+﻿using NetworkInfoManager.Functions;
 using System.Management;
+using System.Security.Cryptography.X509Certificates;
+using System.Text.RegularExpressions;
 
 namespace NetworkInfo.NetworkInfo
 {
@@ -54,7 +56,7 @@ namespace NetworkInfo.NetworkInfo
 
             NetworkAddressSummary ret = null;
             string regKeyPath = @$"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\{deviceID}";
-            using (var regKey = RegistryFunctions.GetRegistryKey(regKeyPath))
+            using (var regKey = RegistryHelper.GetRegistryKey(regKeyPath))
             {
                 if (regKey != null)
                 {

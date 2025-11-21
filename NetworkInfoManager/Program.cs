@@ -1,9 +1,9 @@
 ﻿using NetworkInfo.NetworkInfo;
 
-var collection = NetworkAdapterCollection.Load();
+var adapters = NetworkAdapter.Load();
 
 var json = System.Text.Json.JsonSerializer.Serialize(
-    collection,
+    adapters,
     new System.Text.Json.JsonSerializerOptions()
     {
         WriteIndented = true,
